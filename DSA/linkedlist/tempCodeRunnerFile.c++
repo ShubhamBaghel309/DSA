@@ -1,0 +1,1 @@
+ y= new Node(arr[0]);

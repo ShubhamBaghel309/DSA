@@ -1,0 +1,30 @@
+function findSuccessor(root, x):
+    # Case 1: If x has a right child, the successor is the minimum node in the right subtree
+    if x has a right child:
+        return findMin(x.right)
+    else:
+        # Initialize successor as None and start from the root
+        successor = None
+        current = root
+        # Traverse the tree to find the successor
+        while current is not None:
+            # If x's key is less than the current node's key, it means the successor must be in the left subtree
+            if x.key < current.key:
+                # Update the successor to the current node as it could be the closest ancestor
+                successor = current
+                # Move to the left child to find a closer ancestor
+                current = current.left
+            # If x's key is greater than the current node's key, it means the successor must be in the right subtree
+            elif x.key > current.key:
+                # Move to the right child to find x
+                current = current.right
+            # If x's key is equal to the current node's key, it means we have found x and can break the loop
+            else:
+                break
+        # Return the successor found
+        return successor
+
+function findMin(node):
+    while node.left is not None:
+        node = node.left
+    return node
